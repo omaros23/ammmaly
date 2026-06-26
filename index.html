@@ -7,449 +7,273 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#10172B;
-    --ink-2:#1B2540;
-    --ink-3:#28335A;
-    --paper:#F6F2E7;
-    --paper-2:#ECE3CC;
-    --gold:#E0A845;
-    --gold-soft:#F1C572;
-    --teal:#3F8074;
-    --alert:#C75D45;
-    --on-dark:#F6F2E7;
-    --on-dark-muted:#B6B2A2;
-    --on-light:#10172B;
-    --on-light-muted:#5B5848;
-    --line-dark: rgba(246,242,231,.14);
-    --line-light: rgba(16,23,43,.14);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--on-light);
-    font-family:'Tajawal',sans-serif;
-    line-height:1.7;
-  }
-  h1,h2,h3,.display{
-    font-family:'El Messiri',serif;
-    font-weight:700;
-    margin:0;
-  }
-  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
-  a{color:inherit;text-decoration:none;}
-  img{max-width:100%;display:block;}
-
-  /* ---------- header ---------- */
-  header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(16,23,43,.92);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line-dark);
-  }
-  .nav{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:16px 28px;color:var(--on-dark);max-width:1180px;margin:0 auto;
-  }
-  .brand{display:flex;align-items:center;gap:12px;}
-  .brand .mark{
-    width:38px;height:38px;border-radius:8px;
-    background:linear-gradient(135deg,var(--gold),var(--teal));
-    display:flex;align-items:center;justify-content:center;
-    font-family:'El Messiri',serif;font-weight:700;color:var(--ink);font-size:15px;
-  }
-  .brand .name{font-size:14px;color:var(--on-dark-muted);}
-  .brand .name b{display:block;color:var(--on-dark);font-size:15px;font-weight:700;}
-  .navlinks{display:flex;gap:26px;font-size:14.5px;color:var(--on-dark-muted);}
-  .navlinks a:hover{color:var(--gold-soft);}
-  .navlinks{display:none;}
-  @media(min-width:880px){.navlinks{display:flex;}}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:11px 22px;border-radius:8px;font-weight:700;font-size:14.5px;
-    border:1.5px solid transparent;cursor:pointer;white-space:nowrap;
-  }
-  .btn-gold{background:var(--gold);color:var(--ink);}
-  .btn-gold:hover{background:var(--gold-soft);}
-  .btn-outline-dark{border-color:var(--line-dark);color:var(--on-dark);}
-  .btn-outline-dark:hover{border-color:var(--gold);color:var(--gold-soft);}
-  .btn-outline-light{border-color:var(--line-light);color:var(--on-light);}
-  .btn-outline-light:hover{border-color:var(--teal);color:var(--teal);}
-
-  /* ---------- hero ---------- */
-  .hero{
-    background:radial-gradient(120% 140% at 100% 0%, #1A2547 0%, #10172B 55%, #0B0F1E 100%);
-    color:var(--on-dark);
-    padding:72px 0 90px;
-    position:relative;
-    overflow:hidden;
-  }
-  .hero-grid{
-    display:grid;grid-template-columns:1fr;gap:56px;align-items:center;
-  }
-  @media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr;}}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:13px;letter-spacing:.5px;color:var(--gold-soft);
-    border:1px solid var(--line-dark);padding:6px 14px;border-radius:30px;
-    margin-bottom:22px;
-  }
-  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);}
-  .hero h1{font-size:clamp(34px,5vw,54px);line-height:1.22;color:var(--on-dark);}
-  .hero h1 em{font-style:normal;color:var(--gold);}
-  .hero p.lead{
-    margin-top:20px;font-size:17px;color:var(--on-dark-muted);max-width:520px;
-  }
-  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;}
-  .stat-strip{
-    display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px;max-width:520px;
-  }
-  @media(min-width:560px){.stat-strip{grid-template-columns:repeat(4,1fr);}}
-  .stat-strip div{border-top:1px solid var(--line-dark);padding-top:12px;}
-  .stat-strip b{display:block;font-family:'El Messiri',serif;font-size:20px;color:var(--gold-soft);}
-  .stat-strip span{font-size:12.5px;color:var(--on-dark-muted);}
-
-  /* kiosk mockup */
-  .kiosk-stage{display:flex;justify-content:center;position:relative;}
-  .kiosk{
-    width:260px;position:relative;
-  }
-  .kiosk-head{
-    width:100%;aspect-ratio:9/14;
-    background:#070B16;
-    border:6px solid #050810;
-    border-radius:22px;
-    position:relative;
-    box-shadow:0 30px 70px -20px rgba(0,0,0,.65), 0 0 0 1px rgba(224,168,69,.15);
-    overflow:hidden;
-  }
-  .kiosk-cam{
-    position:absolute;top:10px;left:50%;transform:translateX(-50%);
-    width:8px;height:8px;border-radius:50%;background:#1c2740;
-    box-shadow:0 0 0 2px rgba(224,168,69,.18);
-    z-index:5;
-  }
-  .screen{
-    position:absolute;inset:0;padding:26px 16px 16px;
-    display:flex;flex-direction:column;
-    opacity:0;transform:translateY(10px);
-    transition:opacity .6s ease, transform .6s ease;
-  }
-  .screen.active{opacity:1;transform:translateY(0);}
-  .screen .s-title{font-family:'El Messiri',serif;font-size:14px;color:var(--on-dark);margin-bottom:14px;}
-  .screen .s-sub{font-size:10.5px;color:var(--on-dark-muted);margin-top:-10px;margin-bottom:14px;}
-  .chip-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .chip{
-    background:var(--ink-2);border:1px solid var(--line-dark);border-radius:10px;
-    padding:10px 8px;font-size:10.5px;color:var(--on-dark);text-align:center;
-  }
-  .chip.sel{border-color:var(--gold);background:rgba(224,168,69,.12);color:var(--gold-soft);}
-  .amount-row{display:flex;gap:8px;flex-wrap:wrap;}
-  .amount{
-    flex:1;min-width:55px;background:var(--ink-2);border:1px solid var(--line-dark);
-    border-radius:10px;padding:14px 4px;text-align:center;font-size:12px;color:var(--on-dark);
-  }
-  .amount.sel{background:var(--gold);color:var(--ink);font-weight:700;border-color:var(--gold);}
-  .pay-row{display:flex;flex-direction:column;gap:8px;}
-  .pay-row .chip{display:flex;align-items:center;justify-content:space-between;text-align:right;padding:11px 12px;}
-  .receipt{
-    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;
-  }
-  .receipt .tick{
-    width:46px;height:46px;border-radius:50%;background:var(--teal);
-    display:flex;align-items:center;justify-content:center;color:var(--on-dark);font-size:22px;
-  }
-  .receipt .amt{font-family:'El Messiri',serif;font-size:22px;color:var(--gold-soft);}
-  .receipt .small{font-size:10.5px;color:var(--on-dark-muted);}
-  .kiosk-stand{
-    width:34px;height:64px;background:linear-gradient(180deg,#0F1526,#0A0E18);
-    margin:0 auto;
-  }
-  .kiosk-base{
-    width:130px;height:14px;border-radius:8px;background:#0A0E18;margin:0 auto;
-    box-shadow:0 18px 30px -10px rgba(0,0,0,.6);
-  }
-  .float-badge{
-    position:absolute;bottom:14%;right:-6%;
-    background:var(--ink-2);border:1px solid var(--line-dark);
-    border-radius:12px;padding:10px 14px;font-size:11.5px;color:var(--on-dark);
-    box-shadow:0 14px 30px -10px rgba(0,0,0,.5);
-    display:flex;align-items:center;gap:8px;
-  }
-  @media(max-width:959px){.float-badge{display:none;}}
-  .float-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);}
-
-  /* ---------- generic sections ---------- */
-  section{padding:84px 0;}
-  .section-light{background:var(--paper);color:var(--on-light);}
-  .section-dark{background:var(--ink);color:var(--on-dark);}
-  .kicker{
-    font-size:13px;letter-spacing:.5px;color:var(--teal);font-weight:700;margin-bottom:10px;
-  }
-  .section-dark .kicker{color:var(--gold-soft);}
-  h2.title{font-size:clamp(26px,3.4vw,36px);max-width:620px;}
-  .section-head{display:flex;flex-direction:column;gap:6px;margin-bottom:46px;}
-
-  /* about */
-  .about-grid{display:grid;grid-template-columns:1fr;gap:46px;}
-  @media(min-width:880px){.about-grid{grid-template-columns:1fr 1fr;align-items:center;}}
-  .about-grid p{color:var(--on-light-muted);font-size:16px;max-width:520px;}
-  .about-card{
-    background:var(--paper-2);border:1px solid var(--line-light);border-radius:14px;
-    padding:28px;
-  }
-  .about-card .row{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line-light);font-size:14.5px;}
-  .about-card .row:first-child{border-top:none;}
-  .about-card .row b{font-weight:700;}
-  .about-card .row span{color:var(--on-light-muted);}
-
-  /* features */
-  .feat-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line-light);border:1px solid var(--line-light);border-radius:16px;overflow:hidden;}
-  @media(min-width:680px){.feat-grid{grid-template-columns:1fr 1fr;}}
-  @media(min-width:1020px){.feat-grid{grid-template-columns:1fr 1fr 1fr;}}
-  .feat-card{background:var(--paper);padding:30px 26px;}
-  .feat-card .icon{
-    width:40px;height:40px;border-radius:10px;background:var(--ink);color:var(--gold-soft);
-    display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:18px;
-  }
-  .feat-card h3{font-size:17px;margin-bottom:8px;}
-  .feat-card p{font-size:14px;color:var(--on-light-muted);margin:0;}
-
-  /* specs */
-  .tabs{display:flex;gap:10px;margin-bottom:30px;}
-  .tab-btn{
-    padding:10px 20px;border-radius:30px;font-size:14px;font-weight:700;cursor:pointer;
-    border:1px solid var(--line-dark);color:var(--on-dark-muted);background:transparent;
-  }
-  .tab-btn.active{background:var(--gold);color:var(--ink);border-color:var(--gold);}
-  table.spec{width:100%;border-collapse:collapse;font-size:14.5px;}
-  table.spec tr{border-top:1px solid var(--line-dark);}
-  table.spec tr:first-child{border-top:none;}
-  table.spec td{padding:16px 4px;vertical-align:top;}
-  table.spec td:first-child{width:160px;color:var(--gold-soft);font-weight:700;white-space:nowrap;padding-left:18px;}
-  table.spec td:last-child{color:var(--on-dark-muted);}
-  .spec-panel{display:none;}
-  .spec-panel.active{display:block;}
-
-  /* payments */
-  .pay-badges{display:flex;flex-wrap:wrap;gap:14px;}
-  .pay-badge{
-    flex:1 1 150px;background:var(--ink-2);border:1px solid var(--line-dark);border-radius:12px;
-    padding:20px;text-align:center;font-weight:700;font-size:14.5px;color:var(--on-dark);
-  }
-  .pay-badge small{display:block;font-weight:400;font-size:11px;color:var(--on-dark-muted);margin-top:4px;}
-
-  /* checklist */
-  .check-list{display:grid;grid-template-columns:1fr;gap:16px;}
-  @media(min-width:760px){.check-list{grid-template-columns:1fr 1fr;}}
-  .check-item{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid var(--line-light);border-radius:12px;background:var(--paper-2);}
-  .check-item .mark{
-    flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;
-    display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px;
-  }
-  .check-item span{font-size:15px;}
-
-  /* dashboard grid */
-  .dash-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line-dark);border:1px solid var(--line-dark);border-radius:16px;overflow:hidden;}
-  @media(min-width:760px){.dash-grid{grid-template-columns:1fr 1fr;}}
-  .dash-card{background:var(--ink-2);padding:26px;}
-  .dash-card .tag{font-size:12px;color:var(--gold-soft);font-weight:700;margin-bottom:8px;}
-  .dash-card p{margin:0;font-size:14.5px;color:var(--on-dark-muted);}
-
-  /* cta footer */
-  .cta-box{
-    background:linear-gradient(120deg,var(--ink),var(--ink-3));
-    border:1px solid var(--line-dark);border-radius:20px;
-    padding:54px 40px;text-align:center;color:var(--on-dark);
-  }
-  .cta-box h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:14px;}
-  .cta-box p{color:var(--on-dark-muted);max-width:480px;margin:0 auto 30px;}
-  .cta-box .hero-ctas{justify-content:center;}
-
-  footer{background:var(--ink);color:var(--on-dark-muted);padding:36px 0;border-top:1px solid var(--line-dark);}
-  .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;font-size:13.5px;}
-  .foot-row a:hover{color:var(--gold-soft);}
-
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    .screen{transition:none;}
-  }
-</style>
+  <link rel="stylesheet" href="Style.css">
+  
 </head>
 <body>
 
+<!-- ══ NAVBAR ══ -->
 <header>
   <div class="nav">
     <div class="brand">
-      <div class="mark">3G</div>
-      <div class="name">الجيل الثالث لتقنية المعلومات<b>جهاز التبرع الذاتي التفاعلي</b></div>
+      <div class="brand-icon">ع</div>
+      <div class="brand-name">
+        منصة أعمال
+        <span>Aamaly Platform</span>
+      </div>
     </div>
-    <nav class="navlinks">
-      <a href="#about">الخدمة</a>
-      <a href="#features">المميزات</a>
-      <a href="#specs">المواصفات</a>
-      <a href="#pay">وسائل الدفع</a>
-      <a href="#dashboard">لوحة التحكم</a>
-      <a href="#contact">تواصل معنا</a>
-    </nav>
-    <a href="#contact" class="btn btn-gold">اطلب عرض سعر</a>
+
+    <div class="navlinks">
+      <a href="#login"><span class="nav-icon">🏠</span> الصفحة الرئيسية</a>
+      <a href="#beneficiaries"><span class="nav-icon">🏛</span> بوابة المستفيدين</a>
+      <a href="#self-donate"><span class="nav-icon">🛒</span> التبرع الذاتي</a>
+      <a href="#design"><span class="nav-icon">🖥</span> صمم موقعك</a>
+      <a href="#contact"><span class="nav-icon">📞</span> اتصل بنا</a>
+      <a href="#cart"><span class="nav-icon">🛒</span> سلة البر</a>
+    </div>
+
+    <button class="nav-cta">✦ اطلب نسخة تجريبية</button>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow">جهاز تبرّع ذاتي تفاعلي</div>
-      <h1>اجعل التبرّع <em>تجربة</em>،<br>لا مجرد عملية دفع</h1>
-      <p class="lead">
-        شاشة لمس تفاعلية، خمس وسائل دفع، ولوحة تحكم سحابية واحدة تدير كل كشك عن بُعد —
-        حلّ متكامل يحوّل لحظة التبرع إلى لحظة مشاركة حقيقية بين المتبرع والجمعية.
-      </p>
-      <div class="hero-ctas">
-        <a href="#contact" class="btn btn-gold">اطلب عرض تجريبي</a>
-        <a href="#specs" class="btn btn-outline-dark">شاهد المواصفات</a>
-      </div>
-      <div class="stat-strip">
-        <div><b>"21.5–32</b><span>مقاسات الشاشة المتاحة</span></div>
-        <div><b>5+</b><span>وسائل دفع مدعومة</span></div>
-        <div><b>NFC</b><span>قراءة بطاقات لاتلامسية</span></div>
-        <div><b>24/7</b><span>تحكم وتقارير سحابية</span></div>
-      </div>
-    </div>
 
-    <div class="kiosk-stage">
-      <div style="position:relative;">
-        <div class="kiosk">
-          <div class="kiosk-head">
-            <div class="kiosk-cam"></div>
+<!-- ══════════════════════════════════════════
+     1. LOGIN SECTION  (أول صفحة)
+════════════════════════════════════════════ -->
+<div class="login-section" id="login">
+  <div class="wrap" style="width:100%;">
+    <div class="login-card">
 
-            <div class="screen active" data-screen="0">
-              <div class="s-title">اختر الجهة أو المشروع</div>
-              <div class="s-sub">يمكن للمتبرّع تحديد وجهة تبرعه بنفسه</div>
-              <div class="chip-grid">
-                <div class="chip sel">مشروع المياه</div>
-                <div class="chip">دعم الأيتام</div>
-                <div class="chip">كسوة الشتاء</div>
-                <div class="chip">صناديق الإفطار</div>
-              </div>
-            </div>
-
-            <div class="screen" data-screen="1">
-              <div class="s-title">اختر مبلغ التبرع</div>
-              <div class="s-sub">أو أدخل مبلغًا مخصصًا</div>
-              <div class="amount-row">
-                <div class="amount">50</div>
-                <div class="amount sel">100</div>
-                <div class="amount">200</div>
-                <div class="amount">500</div>
-              </div>
-            </div>
-
-            <div class="screen" data-screen="2">
-              <div class="s-title">اختر وسيلة الدفع</div>
-              <div class="s-sub">دفع آمن خلال ثوانٍ</div>
-              <div class="pay-row">
-                <div class="chip sel">بطاقة مدى / فيزا<span>✓</span></div>
-                <div class="chip">Apple Pay</div>
-                <div class="chip">STC Pay</div>
-              </div>
-            </div>
-
-            <div class="screen" data-screen="3">
-              <div class="receipt">
-                <div class="tick">✓</div>
-                <div class="s-title" style="margin:0;">شكرًا لتبرعك</div>
-                <div class="amt">100 ﷼</div>
-                <div class="small">تم إصدار إيصال وشهادة تبرع تلقائيًا</div>
-              </div>
-            </div>
-
-          </div>
-          <div class="kiosk-stand"></div>
-          <div class="kiosk-base"></div>
+      <!-- LEFT: blue kiosk panel -->
+      <div class="login-left">
+        <div class="kiosk-img-box">
+          <img src="kiosk.png" alt="جهاز التبرع الذاتي" class="kiosk-image">
         </div>
-        <div class="float-badge"><span class="dot"></span> إدارة كل الأجهزة من لوحة تحكم واحدة</div>
+
+        <div class="service-desc">
+          <h3>نبذة عن الخدمة</h3>
+          <p>هذه الخدمة تمكّنك من وضع أجهزة التبرع في مداخل الجمعية أو في مول أو مركز تسوق أو أي مستشفى وأي مكان تريد. وعن طريق اتفاقية بين الجمعية وبين البنك الخاص بك — عن طريق إطار عمل بيننا وبين البنك المركزي السعودي — تتم عملية الدفع إلى حسابك بدون أي وصول من قبلنا. ومن خلال لوحة التحكم تستطيع التحكم في الجهاز وإضافة المشاريع والتصاميم التي تريد إظهارها في جهاز التبرع.</p>
+        </div>
       </div>
+
+      <!-- RIGHT: login form -->
+      <div class="login-right">
+        <div class="login-badge">خدمة التبرع الذاتي</div>
+        <h2 class="login-title">👋 أهلًا بك</h2>
+        <p class="login-sub">سجل دخولك للوصول إلى لوحة التحكم الخاصة بخدمة التبرع الذاتي.</p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label>اسم المستخدم أو البريد</label>
+            <div class="input-row">
+              <input type="email" placeholder="user@example.com" required>
+              <span class="input-icon">@</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>كلمة المرور</label>
+            <div class="input-row">
+              <button type="button" class="eye-btn" id="eyeBtn" title="إظهار/إخفاء">👁</button>
+              <input type="password" id="pwdInput" placeholder="••••••••" required>
+            </div>
+          </div>
+
+          <div class="form-meta">
+            <span class="forgot">هل نسيت كلمة المرور؟</span>
+            <label class="remember">
+              <input type="checkbox" id="remember"> تذكّرني
+            </label>
+          </div>
+
+          <button type="submit" class="login-btn">دخول</button>
+        </form>
+
+        <p class="help-text">هل تحتاج مساعدة؟ <a href="mailto:info@aamaly.online">تواصل معنا</a></p>
+      </div>
+
     </div>
   </div>
-</section>
+</div>
 
-<section class="section-light" id="about">
-  <div class="wrap about-grid">
-    <div>
-      <div class="kicker">التعريف بالخدمة</div>
-      <h2 class="title">من صندوق تبرّع تقليدي… إلى نقطة تواصل حقيقية</h2>
-      <p>
-        جهاز التبرع التفاعلي يطوّر مفهوم صندوق التبرع المعتاد بإضافة شاشة لمس وواجهة تفاعلية تجعل
-        المتبرع جزءًا من اللحظة، لا مجرد رقم في عملية دفع. يعتمد الجهاز على تقنيات حديثة في العرض
-        والدفع الإلكتروني، مع إدارة كاملة للمحتوى والتقارير عن بُعد من مكان واحد.
-      </p>
+
+<!-- ══════════════════════════════════════════
+     2. DEVICES SECTION  (صور الأجهزة)
+════════════════════════════════════════════ -->
+<div class="devices-section" id="devices">
+  <div class="wrap">
+    <div class="devices-head">
+      <div class="section-eyebrow">أجهزة التبرع الذاتي</div>
+      <h2>نسختان بحسب احتياج الجمعية ومكان التركيب</h2>
+      <p>أجهزة تفاعلية مصممة بعناية لرفع معدلات التبرع وتسهيل تجربة المتبرعين</p>
     </div>
-    <div class="about-card">
-      <div class="row"><b>الفئة</b><span>كشك تبرّع ذاتي تفاعلي</span></div>
-      <div class="row"><b>الاستخدام</b><span>الجمعيات، المساجد، المعارض، المناسبات</span></div>
-      <div class="row"><b>التشغيل</b><span>ذاتي بالكامل بدون موظف استقبال</span></div>
-      <div class="row"><b>الإدارة</b><span>لوحة تحكم سحابية عن بُعد</span></div>
+
+    <div class="devices-grid">
+
+      <!-- Device 1: Basic Kiosk -->
+      <div class="device-card">
+        <div class="device-card-img">
+          <span class="badge-tag">الأساسي</span>
+          <!-- Illustrated kiosk -->
+          <svg width="160" height="200" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Screen -->
+            <rect x="30" y="10" width="100" height="130" rx="8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+            <rect x="36" y="16" width="88" height="118" rx="5" fill="url(#s1)"/>
+            <!-- Screen content -->
+            <rect x="46" y="26" width="68" height="35" rx="4" fill="rgba(255,255,255,0.2)"/>
+            <rect x="52" y="72" width="56" height="8" rx="4" fill="rgba(255,255,255,0.3)"/>
+            <rect x="52" y="86" width="40" height="8" rx="4" fill="rgba(255,255,255,0.2)"/>
+            <rect x="46" y="104" width="68" height="20" rx="6" fill="rgba(141,198,63,0.8)"/>
+            <text x="80" y="117" text-anchor="middle" fill="white" font-size="9" font-family="Tajawal,sans-serif">تبرع الآن</text>
+            <!-- Pole -->
+            <rect x="72" y="140" width="16" height="36" rx="4" fill="#b0bec5"/>
+            <!-- Base -->
+            <rect x="45" y="172" width="70" height="14" rx="6" fill="#90a4ae"/>
+            <!-- Card reader -->
+            <rect x="36" y="100" width="12" height="30" rx="3" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+            <defs>
+              <linearGradient id="s1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00bcd4"/>
+                <stop offset="100%" stop-color="#0066cc"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="device-info">
+          <h3>الجهاز الأساسي — كيوسك قائم</h3>
+          <p>جهاز مناسب للمواقع ذات الحركة الكثيفة مع شاشة لمسية كبيرة وطابعة إيصالات.</p>
+          <ul class="device-specs-list">
+            <li><span class="spec-label">الشاشة</span><span class="spec-val">27–32 بوصة Full HD</span></li>
+            <li><span class="spec-label">النظام</span><span class="spec-val">Android</span></li>
+            <li><span class="spec-label">الارتفاع</span><span class="spec-val">185 سم</span></li>
+            <li><span class="spec-label">الطاقة</span><span class="spec-val">220 فولت</span></li>
+          </ul>
+          <button class="device-more">عرض المواصفات الكاملة ←</button>
+        </div>
+      </div>
+
+      <!-- Device 2: Advanced Kiosk -->
+      <div class="device-card">
+        <div class="device-card-img">
+          <span class="badge-tag">المتقدم</span>
+          <svg width="160" height="200" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Body -->
+            <rect x="35" y="8" width="90" height="150" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+            <!-- Screen -->
+            <rect x="42" y="16" width="76" height="100" rx="5" fill="url(#s2)"/>
+            <!-- Screen content -->
+            <rect x="50" y="24" width="60" height="32" rx="3" fill="rgba(255,255,255,0.2)"/>
+            <text x="80" y="43" text-anchor="middle" fill="white" font-size="8" font-family="Tajawal,sans-serif">جهاز التبرع</text>
+            <rect x="50" y="62" width="60" height="6" rx="3" fill="rgba(255,255,255,0.25)"/>
+            <rect x="50" y="74" width="45" height="6" rx="3" fill="rgba(255,255,255,0.15)"/>
+            <rect x="50" y="90" width="60" height="18" rx="6" fill="rgba(141,198,63,0.85)"/>
+            <text x="80" y="102" text-anchor="middle" fill="white" font-size="8" font-family="Tajawal,sans-serif">تبرع الآن</text>
+            <!-- Card reader area -->
+            <rect x="42" y="122" width="76" height="22" rx="4" fill="rgba(0,0,0,0.25)"/>
+            <text x="80" y="136" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="8" font-family="Tajawal,sans-serif">NFC / Card</text>
+            <!-- Printer slot -->
+            <rect x="42" y="148" width="76" height="5" rx="2" fill="rgba(255,255,255,0.15)"/>
+            <!-- Base -->
+            <rect x="42" y="162" width="76" height="24" rx="8" fill="#455a64"/>
+            <rect x="50" y="168" width="60" height="12" rx="5" fill="#37474f"/>
+            <defs>
+              <linearGradient id="s2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1565c0"/>
+                <stop offset="100%" stop-color="#0d47a1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="device-info">
+          <h3>الجهاز المتقدم — كيوسك احترافي</h3>
+          <p>نسخة متكاملة بمعالج قوي ودعم NFC والبلوتوث وطابعة حرارية داخلية.</p>
+          <ul class="device-specs-list">
+            <li><span class="spec-label">الشاشة</span><span class="spec-val">27 بوصة Capacitive</span></li>
+            <li><span class="spec-label">المعالج</span><span class="spec-val">8 نواة — 6GB RAM</span></li>
+            <li><span class="spec-label">النظام</span><span class="spec-val">Android 13</span></li>
+            <li><span class="spec-label">دعم NFC</span><span class="spec-val">✓ متاح</span></li>
+          </ul>
+          <button class="device-more">عرض المواصفات الكاملة ←</button>
+        </div>
+      </div>
+
+      <!-- Device 3: Tablet / Desktop -->
+      <div class="device-card">
+        <div class="device-card-img" style="background:linear-gradient(145deg,#1b5e20,#2e7d32);">
+          <span class="badge-tag" style="background:#0099cc;">مكتبي</span>
+          <svg width="160" height="200" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Monitor -->
+            <rect x="20" y="30" width="120" height="90" rx="8" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+            <rect x="26" y="36" width="108" height="78" rx="5" fill="url(#s3)"/>
+            <!-- Screen content -->
+            <rect x="36" y="46" width="88" height="20" rx="4" fill="rgba(255,255,255,0.2)"/>
+            <text x="80" y="60" text-anchor="middle" fill="white" font-size="9" font-family="Tajawal,sans-serif">لوحة التحكم</text>
+            <rect x="36" y="72" width="38" height="32" rx="4" fill="rgba(255,255,255,0.15)"/>
+            <rect x="80" y="72" width="44" height="14" rx="3" fill="rgba(255,255,255,0.1)"/>
+            <rect x="80" y="90" width="44" height="14" rx="3" fill="rgba(141,198,63,0.4)"/>
+            <!-- Stand -->
+            <rect x="73" y="120" width="14" height="28" rx="3" fill="#b0bec5"/>
+            <!-- Base -->
+            <rect x="50" y="145" width="60" height="10" rx="5" fill="#90a4ae"/>
+            <!-- Tablet on side -->
+            <rect x="110" y="100" width="30" height="42" rx="5" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+            <rect x="113" y="104" width="24" height="34" rx="3" fill="url(#s3)"/>
+            <defs>
+              <linearGradient id="s3" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#006064"/>
+                <stop offset="100%" stop-color="#00838f"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="device-info">
+          <h3>النسخة المكتبية / اللوحية</h3>
+          <p>مناسبة للمكاتب ومراكز الاستقبال، سهلة التركيب وبمساحة صغيرة.</p>
+          <ul class="device-specs-list">
+            <li><span class="spec-label">الشاشة</span><span class="spec-val">21.5 بوصة لمسية</span></li>
+            <li><span class="spec-label">التركيب</span><span class="spec-val">سطح المكتب</span></li>
+            <li><span class="spec-label">الاتصال</span><span class="spec-val">Wi-Fi + LAN</span></li>
+            <li><span class="spec-label">الطابعة</span><span class="spec-val">إيصالات حرارية</span></li>
+          </ul>
+          <button class="device-more">عرض المواصفات الكاملة ←</button>
+        </div>
+      </div>
+
     </div>
   </div>
-</section>
+</div>
 
-<section class="section-light" id="features">
+
+<!-- ══ FEATURES ══ -->
+<div class="features-section" id="features">
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">مميزات الخدمة</div>
-      <h2 class="title">كل تفصيل في الواجهة مصمَّم ليزيد ثقة المتبرع</h2>
+      <h2 class="section-title">كل تفصيل في الواجهة مصمَّم ليزيد ثقة المتبرع</h2>
     </div>
     <div class="feat-grid">
-      <div class="feat-card">
-        <div class="icon">◧</div>
-        <h3>واجهة جذابة وسهلة الاستخدام</h3>
-        <p>تجربة بصرية واضحة تقلل خطوات التبرع وتسهّل استخدام الجهاز لكل الأعمار.</p>
-      </div>
-      <div class="feat-card">
-        <div class="icon">♥</div>
-        <h3>تشجيع التبرع بأسلوب عاطفي</h3>
-        <p>محتوى ورسائل مخصصة حسب المناسبة تُقرّب المتبرع من أثر تبرعه.</p>
-      </div>
-      <div class="feat-card">
-        <div class="icon">💳</div>
-        <h3>طرق دفع متعددة</h3>
-        <p>مدى، فيزا، ماستركارد، Apple Pay وSTC Pay في واجهة واحدة سريعة.</p>
-      </div>
-      <div class="feat-card">
-        <div class="icon">🎯</div>
-        <h3>اختيار الجهة أو المشروع</h3>
-        <p>يحدد المتبرع وجهة تبرعه بنفسه من قائمة المشاريع المتاحة.</p>
-      </div>
-      <div class="feat-card">
-        <div class="icon">🛡</div>
-        <h3>شفافية وثقة أعلى</h3>
-        <p>إيصال وشهادة تبرّع فورية ترفع مستوى الثقة بين الجهة والمتبرعين.</p>
-      </div>
-      <div class="feat-card">
-        <div class="icon">★</div>
-        <h3>خاصية الإهداء</h3>
-        <p>تبرّع باسم شخص آخر، بما يشجّع على منافسة إيجابية في العطاء.</p>
-      </div>
+      <div class="feat-card"><div class="icon">◧</div><h3>واجهة جذابة وسهلة الاستخدام</h3><p>تجربة بصرية واضحة تقلل خطوات التبرع وتسهّل استخدام الجهاز لكل الأعمار.</p></div>
+      <div class="feat-card"><div class="icon">♥</div><h3>تشجيع التبرع بأسلوب عاطفي</h3><p>محتوى ورسائل مخصصة حسب المناسبة تُقرّب المتبرع من أثر تبرعه.</p></div>
+      <div class="feat-card"><div class="icon">💳</div><h3>طرق دفع متعددة</h3><p>مدى، فيزا، ماستركارد، Apple Pay وSTC Pay في واجهة واحدة سريعة.</p></div>
+      <div class="feat-card"><div class="icon">🎯</div><h3>اختيار الجهة أو المشروع</h3><p>يحدد المتبرع وجهة تبرعه بنفسه من قائمة المشاريع المتاحة.</p></div>
+      <div class="feat-card"><div class="icon">🛡</div><h3>شفافية وثقة أعلى</h3><p>إيصال وشهادة تبرّع فورية ترفع مستوى الثقة بين الجهة والمتبرعين.</p></div>
+      <div class="feat-card"><div class="icon">★</div><h3>خاصية الإهداء</h3><p>تبرّع باسم شخص آخر، بما يشجّع على منافسة إيجابية في العطاء.</p></div>
     </div>
   </div>
-</section>
+</div>
 
-<section class="section-dark" id="specs">
+
+<!-- ══ SPECS ══ -->
+<div class="specs-section" id="specs">
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">المواصفات الفنية</div>
-      <h2 class="title">نسختان بحسب احتياج الجمعية ومكان التركيب</h2>
+      <h2 class="section-title">نسختان بحسب احتياج الجمعية ومكان التركيب</h2>
     </div>
-
     <div class="tabs">
       <button class="tab-btn active" data-tab="0">النسخة الأساسية</button>
       <button class="tab-btn" data-tab="1">النسخة المتقدمة</button>
     </div>
-
     <div class="spec-panel active" data-panel="0">
       <table class="spec">
         <tr><td>الشاشة</td><td>شاشة لمس تفاعلية مقاس 32 أو 27 أو 21.5 بوصة، بدقة Full HD</td></tr>
@@ -462,27 +286,28 @@
         <tr><td>الإضافات</td><td>طابعة إيصالات</td></tr>
       </table>
     </div>
-
     <div class="spec-panel" data-panel="1">
       <table class="spec">
-        <tr><td>الشاشة</td><td>لمس سعوية (Capacitive) مقاس 27 بوصة، دقة 1920×1080، سطوع 300 cd/m²، مساحة عرض 597.6×336.15 مم</td></tr>
+        <tr><td>الشاشة</td><td>لمس سعوية (Capacitive) مقاس 27 بوصة، دقة 1920×1080، سطوع 300 cd/m²</td></tr>
         <tr><td>المعالج</td><td>ثماني النواة A733 بسرعة 2.0 GHz، ذاكرة 6GB RAM، تخزين 64GB</td></tr>
         <tr><td>نظام التشغيل</td><td>Android 13.0</td></tr>
         <tr><td>هيكل الجهاز</td><td>هيكل معدني قائم (Floor Standing Kiosk) باللون الأسود مع قاعدة تثبيت قوية</td></tr>
         <tr><td>الأمان</td><td>يدعم NFC لقراءة البطاقات، مع إمكانية إضافة وسائل حماية للتطبيق والنظام</td></tr>
-        <tr><td>الطابعة</td><td>طابعة حرارية داخلية 80 مم لطباعة الإيصالات وسندات التبرع، USB داخلي</td></tr>
+        <tr><td>الطابعة</td><td>طابعة حرارية داخلية 80 مم لطباعة الإيصالات وسندات التبرع</td></tr>
         <tr><td>الطاقة</td><td>جهد تشغيل 110–220 فولت AC، تردد 50/60 هرتز</td></tr>
-        <tr><td>المنافذ</td><td>Wi-Fi، LAN، Bluetooth 5.4، منفذي USB، HDMI IN، RJ45، Audio، TF Card، سماعتان 3 واط×2</td></tr>
+        <tr><td>المنافذ</td><td>Wi-Fi، LAN، Bluetooth 5.4، USB، HDMI، RJ45، Audio</td></tr>
       </table>
     </div>
   </div>
-</section>
+</div>
 
-<section class="section-dark" id="pay" style="padding-top:0;">
+
+<!-- ══ PAYMENT ══ -->
+<div class="pay-section" id="pay">
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">وسائل الدفع المدعومة</div>
-      <h2 class="title">دفع موثوق بكل الطرق التي يستخدمها المتبرعون</h2>
+      <h2 class="section-title">دفع موثوق بكل الطرق التي يستخدمها المتبرعون</h2>
     </div>
     <div class="pay-badges">
       <div class="pay-badge">مدى<small>بطاقات بنكية محلية</small></div>
@@ -492,13 +317,15 @@
       <div class="pay-badge">STC Pay<small>وGoogle Pay</small></div>
     </div>
   </div>
-</section>
+</div>
 
-<section class="section-light">
+
+<!-- ══ CHECKLIST ══ -->
+<div class="check-section">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">المزايا التفاعلية</div>
-      <h2 class="title">كل ما يحتاجه الجهاز ليتحدث بلسان جمعيتك</h2>
+      <div class="kicker" style="color:var(--teal);">المزايا التفاعلية</div>
+      <h2 class="section-title" style="color:var(--on-light);">كل ما يحتاجه الجهاز ليتحدث بلسان جمعيتك</h2>
     </div>
     <div class="check-list">
       <div class="check-item"><div class="mark">✓</div><span>واجهة متعددة اللغات (عربي – إنجليزي)</span></div>
@@ -509,38 +336,44 @@
       <div class="check-item"><div class="mark">✓</div><span>إشعارات فورية عند حدوث أي عطل بالجهاز</span></div>
     </div>
   </div>
-</section>
+</div>
 
-<section class="section-dark" id="dashboard">
+
+<!-- ══ DASHBOARD ══ -->
+<div class="dashboard-section-cards" id="dashboard">
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">لوحة التحكم — المنصة السحابية</div>
-      <h2 class="title">تدير كل الأكشاك من شاشة واحدة، من أي مكان</h2>
+      <h2 class="section-title">تدير كل الأكشاك من شاشة واحدة، من أي مكان</h2>
     </div>
     <div class="dash-grid">
       <div class="dash-card"><div class="tag">صلاحيات متعددة</div><p>أكثر من مستخدم على المنصة، كل واحد بصلاحياته الخاصة.</p></div>
       <div class="dash-card"><div class="tag">سهولة الاستخدام</div><p>تعديل المنتجات والتحكم في الأجهزة بواجهة برنامج سهلة وبسيطة.</p></div>
       <div class="dash-card"><div class="tag">إضافة أجهزة جديدة</div><p>إضافة أي عدد من الأكشاك إلى المنصة بخطوات بسيطة.</p></div>
-      <div class="dash-card"><div class="tag">تحكم عن بُعد</div><p>تشغيل أو إيقاف أي جهاز ومعرفة حالته (يعمل / متوقف) من أي مكان.</p></div>
+      <div class="dash-card"><div class="tag">تحكم عن بُعد</div><p>تشغيل أو إيقاف أي جهاز ومعرفة حالته من أي مكان.</p></div>
       <div class="dash-card"><div class="tag">إدارة المحتوى</div><p>تحكم كامل في الصور والمنتجات وبطاقة الإهداء وشهادة التبرع.</p></div>
-      <div class="dash-card"><div class="tag">تقارير مفصلة</div><p>تقارير دقيقة للتبرعات لكل جهاز وكل عملية، مع التحويل اليومي للمبالغ.</p></div>
+      <div class="dash-card"><div class="tag">تقارير مفصلة</div><p>تقارير دقيقة للتبرعات لكل جهاز وكل عملية، مع التحويل اليومي.</p></div>
     </div>
   </div>
-</section>
+</div>
 
-<section class="section-light" id="contact">
+
+<!-- ══ CTA ══ -->
+<div class="cta-section" id="contact">
   <div class="wrap">
     <div class="cta-box">
       <h2>جاهزون لإضافة جهاز تبرّع تفاعلي لمؤسستك؟</h2>
       <p>تواصل معنا للحصول على عرض سعر، أو لحجز عرض تجريبي مباشر للجهاز ولوحة التحكم.</p>
       <div class="hero-ctas">
         <a href="mailto:info@aamaly.online" class="btn btn-gold">راسلنا على البريد</a>
-        <a href="tel:0594065935" class="btn btn-outline-dark">اتصل بنا</a>
+        <a href="tel:0594065935" class="btn btn-outline-light">اتصل بنا</a>
       </div>
     </div>
   </div>
-</section>
+</div>
 
+
+<!-- ══ FOOTER ══ -->
 <footer>
   <div class="wrap foot-row">
     <span>© 2026 الجيل الثالث لتقنية المعلومات (3G Information Tech)</span>
@@ -552,35 +385,6 @@
   </div>
 </footer>
 
-<script>
-  // kiosk screen cycle
-  (function(){
-    var screens = document.querySelectorAll('.screen');
-    var i = 0;
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (screens.length && !reduced) {
-      setInterval(function(){
-        screens[i].classList.remove('active');
-        i = (i + 1) % screens.length;
-        screens[i].classList.add('active');
-      }, 2600);
-    }
-  })();
-
-  // spec tabs
-  (function(){
-    var tabs = document.querySelectorAll('.tab-btn');
-    var panels = document.querySelectorAll('.spec-panel');
-    tabs.forEach(function(tab){
-      tab.addEventListener('click', function(){
-        tabs.forEach(function(t){ t.classList.remove('active'); });
-        panels.forEach(function(p){ p.classList.remove('active'); });
-        tab.classList.add('active');
-        document.querySelector('.spec-panel[data-panel="'+tab.dataset.tab+'"]').classList.add('active');
-      });
-    });
-  })();
-</script>
-
+  <script src="Script.js"></script>
 </body>
 </html>
